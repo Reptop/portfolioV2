@@ -8,12 +8,12 @@
   <title>about — reptop</title>
   <meta
     name="description"
-    content="About Raed Kabir — platform engineer fellow at HILOS working on GPU scheduling and optimization for ML workloads."
+    content="About Raed Kabir — software engineer at HILOS working on a creative suite that takes footwear from sketch to 3D."
   />
   <meta property="og:title" content="about — reptop" />
   <meta
     property="og:description"
-    content="About Raed Kabir — platform engineer fellow at HILOS working on GPU scheduling and optimization for ML workloads."
+    content="About Raed Kabir — software engineer at HILOS working on a creative suite that takes footwear from sketch to 3D."
   />
 </svelte:head>
 
@@ -24,9 +24,9 @@
     <p class="lead">
       My name is Raed Kabir. I graduated from Oregon State University where I
       studied computer science & math with a focus in AI. When online, I go by the
-      handle "reptop." Currently, I'm a platform engineer fellow at a startup called
+      handle "reptop." Currently, I'm a software engineer at a startup called
       <a href="https://hilos.studio" class="inline" target="_blank" rel="noreferrer">HILOS</a>, where I
-      work on GPU scheduling and optimization for machine learning workloads. On the
+      work across the stack on a creative suite that takes footwear from sketch to 3D. On the
       side, I build machine learning projects related to deep learning, computer
       vision, and natural language processing.
     </p>

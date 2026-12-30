@@ -14,7 +14,7 @@
   <h1 in:TerminalAnimation={{ duration: 270 }}>now</h1>
 
   <p class="meta" in:TerminalAnimation={{ delay: 120, duration: 280 }}>
-    Last updated August 2026 ·
+    Last updated December 2026 ·
     <a
       href="https://nownownow.com/about"
       target="_blank"
@@ -30,8 +30,10 @@
       <h2>working on</h2>
       <ul>
         <li>
-          GPU scheduling and optimization for ML workloads as a platform
-          engineer fellow at HILOS
+          a creative suite that takes footwear from sketch to 3D, as a software
+          engineer at HILOS. I started out on GPU scheduling and now work across
+          the stack: real-time collaborative editing, background job systems,
+          and cloud infrastructure
         </li>
         <li>building out ML projects focused on computer vision</li>
         <li>this portfolio</li>
@@ -41,6 +43,7 @@
     <section class="block">
       <h2>learning</h2>
       <ul>
+        <li>system design, by watching ByteByteGo</li>
         <li>transformer architectures and attention mechanisms</li>
         <li>CUDA programming for GPU-accelerated ML</li>
         <li>Rust</li>
@@ -50,6 +53,7 @@
     <section class="block">
       <h2>reading</h2>
       <ul>
+        <li><em>Children of Time</em> — Adrian Tchaikovsky</li>
         <li><em>The Art of Problem Solving</em> — Richard Rusczyk</li>
         <li><em>Deep Learning</em> — Goodfellow, Bengio, Courville</li>
       </ul>
@@ -59,7 +63,10 @@
       <h2>otherwise</h2>
       <ul>
         <li>bouldering</li>
-        <li>watching anime with friends</li>
+        <li>
+          watching anime and movies with friends (we just finished
+          <em>Hunter x Hunter</em>)
+        </li>
         <li>running Bedrock Linux on my daily driver</li>
         <li>studying smash bros</li>
       </ul>
