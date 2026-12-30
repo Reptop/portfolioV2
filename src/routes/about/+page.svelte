@@ -23,12 +23,20 @@
   <div class="content" in:TerminalAnimation={{ delay: 120, duration: 280 }}>
     <p class="lead">
       My name is Raed Kabir. I graduated from Oregon State University where I
-      studied computer science & math with a focus in AI. When online, I go by the
-      handle "reptop." Currently, I'm a software engineer at a startup called
-      <a href="https://hilos.studio" class="inline" target="_blank" rel="noreferrer">HILOS</a>, where I
-      work across the stack on a creative suite that takes footwear from sketch to 3D. On the
-      side, I build machine learning projects related to deep learning, computer
-      vision, and natural language processing.
+      studied computer science & math with a focus in AI. When online, I go by
+      the handle "reptop." Currently, I'm a software engineer at a startup
+      called
+      <a
+        href="https://hilos.studio"
+        class="inline"
+        target="_blank"
+        rel="noreferrer"
+      >
+        HILOS
+      </a>, where I work across the stack on a creative suite that takes
+      footwear from sketch to 3D. On the side, I build machine learning projects
+      related to deep learning, computer vision, and natural language
+      processing.
     </p>
 
     <h2>links</h2>
@@ -109,13 +117,13 @@
 
         <div class="k">fonts</div>
         <div class="v">
-          space mono / <span style="font-family: 'Meslo LGS NF', monospace"
-            >meslo</span
-          >
+          space mono / <span style="font-family: 'Meslo LGS NF', monospace">
+            meslo
+          </span>
           /
-          <span style="font-family: 'Space Grotesk', sans-serif"
-            >space grotesk</span
-          >
+          <span style="font-family: 'Space Grotesk', sans-serif">
+            space grotesk
+          </span>
         </div>
       </div>
     </div>
@@ -136,8 +144,9 @@
                 {repo.name}
               </a>
               <span class="repo-meta">
-                {#if repo.language}<span class="lang">{repo.language}</span
-                  >{/if}
+                {#if repo.language}<span class="lang">
+                    {repo.language}
+                  </span>{/if}
                 <span class="when">{repo.when}</span>
               </span>
             </li>
