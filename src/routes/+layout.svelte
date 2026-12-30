@@ -1,5 +1,6 @@
 <script lang="ts">
   import favicon from "$lib/assets/favicon.png";
+  import favicon16 from "$lib/assets/favicon-16.png";
   import { page } from "$app/state";
   import { beforeNavigate, goto } from "$app/navigation";
   import { prefersReducedMotion } from "svelte/motion";
@@ -179,7 +180,9 @@
 </script>
 
 <svelte:head>
-  <link rel="icon" type="image/png" sizes="128x128" href={favicon} />
+  <link rel="icon" type="image/png" sizes="16x16" href={favicon16} />
+  <link rel="icon" type="image/png" sizes="32x32" href={favicon} />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link
     rel="alternate"
     type="application/rss+xml"
