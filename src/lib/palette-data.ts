@@ -30,16 +30,18 @@ export async function loadCommands(): Promise<Command[]> {
     Promise.all(
       Object.entries(projectGlob).map(async ([path, load]) => {
         const mod = await load();
-        return { type: 'project' as const, label: (mod.metadata?.title as string) ?? slug(path), href: `/projects/${slug(path)}` };
+        if (mod.metadata?.draft === true) return [];
+        return [{ type: 'project' as const, label: (mod.metadata?.title as string) ?? slug(path), href: `/projects/${slug(path)}` }];
       })
     ),
     Promise.all(
       Object.entries(postGlob).map(async ([path, load]) => {
         const mod = await load();
-        return { type: 'post' as const, label: (mod.metadata?.title as string) ?? slug(path), href: `/blog/${slug(path)}` };
+        if (mod.metadata?.draft === true) return [];
+        return [{ type: 'post' as const, label: (mod.metadata?.title as string) ?? slug(path), href: `/blog/${slug(path)}` }];
       })
     ),
   ]);
 
-  return [...staticCommands, ...projects, ...posts];
+  return [...staticCommands, ...projects.flat(), ...posts.flat()];
 }
