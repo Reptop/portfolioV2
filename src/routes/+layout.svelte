@@ -1,7 +1,7 @@
 <script lang="ts">
   import favicon from "$lib/assets/favicon.png";
   import { page } from "$app/state";
-  import { beforeNavigate } from "$app/navigation";
+  import { beforeNavigate, goto } from "$app/navigation";
   import { prefersReducedMotion } from "svelte/motion";
   import { cubicOut } from "svelte/easing";
   import { fade } from "svelte/transition";
@@ -14,18 +14,6 @@
   let { children } = $props();
 
   injectAnalytics();
-
-  let menuOpen = $state(false);
-
-  function toggleMenu() {
-    menuOpen = !menuOpen;
-  }
-
-  // Close menu on navigation
-  $effect(() => {
-    page.url.pathname;
-    menuOpen = false;
-  });
 
   // ---- Spatial page transitions -------------------------------------------
   // Pages are laid out on a 2D grid: columns are the top-level sections in
@@ -90,6 +78,64 @@
     };
   }
 
+  // ---- Swipe between sections ----------------------------------------------
+  // On touch screens a sideways swipe moves one column along the same grid:
+  // swiping left pulls in the section to the right. Only section pages (row 2)
+  // swipe; posts and projects sit below them and go back up via their links.
+  const SWIPE_MIN = 60; // px of sideways travel
+  const SWIPE_MAX_MS = 600;
+  const EDGE = 24; // left to the browser's own back/forward gesture
+  let touch: { x: number; y: number; time: number } | null = null;
+
+  function canSwipeFrom(target: EventTarget | null) {
+    for (let el = target as Element | null; el; el = el.parentElement) {
+      if (el === document.activeElement && el.matches("input, textarea")) return false;
+      if (el.matches("dialog, [role='dialog']")) return false;
+      // Code blocks and other wide content scroll sideways themselves.
+      if (el.classList.contains("frame")) break;
+      if (
+        el.scrollWidth > el.clientWidth &&
+        /auto|scroll/.test(getComputedStyle(el).overflowX)
+      )
+        return false;
+    }
+    return true;
+  }
+
+  // An accidental swipe must not throw away a half-written message.
+  function hasDraft(frame: Element) {
+    return [
+      ...frame.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+        "input, textarea",
+      ),
+    ].some((field) => field.value.trim() !== "");
+  }
+
+  function onTouchStart(e: TouchEvent) {
+    touch = null;
+    if (e.touches.length !== 1 || (window.visualViewport?.scale ?? 1) > 1.01) return;
+    const { clientX: x, clientY: y } = e.touches[0];
+    if (x < EDGE || x > window.innerWidth - EDGE || !canSwipeFrom(e.target)) return;
+    touch = { x, y, time: e.timeStamp };
+  }
+
+  function onTouchEnd(e: TouchEvent) {
+    const start = touch;
+    touch = null;
+    if (!start || e.timeStamp - start.time > SWIPE_MAX_MS) return;
+    if (window.getSelection()?.toString()) return;
+    if (hasDraft(e.currentTarget as Element)) return;
+
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) < SWIPE_MIN || Math.abs(dx) < Math.abs(dy) * 2) return;
+
+    const { depth, col } = cell(page.url.pathname);
+    if (depth !== 2 || col === -1) return;
+    const next = sections[col + (dx < 0 ? 1 : -1)];
+    if (next) goto(`/${next}`);
+  }
+
   // ---- Nav indicator -------------------------------------------------------
   // A bar under the active section that slides sideways on navigation, so the
   // nav moves in the same horizontal direction as the page transition.
@@ -112,6 +158,13 @@
       visible: true,
       animate: indicatorPlaced,
     };
+    // On narrow screens the links are a sideways-scrolling strip: keep the
+    // active section centred. A no-op when everything fits.
+    linksEl?.scrollTo({
+      left: active.offsetLeft - (linksEl.clientWidth - active.offsetWidth) / 2,
+      behavior:
+        indicatorPlaced && !prefersReducedMotion.current ? "smooth" : "instant",
+    });
     indicatorPlaced = true;
   }
 
@@ -147,7 +200,7 @@
   <nav class="nav" in:fade={{ duration: 150 }}>
     <a href="/" class="logo">reptop</a>
 
-    <div class="links" class:open={menuOpen} bind:this={linksEl}>
+    <div class="links" bind:this={linksEl}>
       {#each sections as section, i}
         {#if i > 0}<span class="sep" aria-hidden="true">/</span>{/if}
         <a
@@ -166,21 +219,18 @@
         aria-hidden="true"
       ></span>
     </div>
-    <button
-      class="menu-toggle"
-      aria-label={menuOpen ? "Close menu" : "Open menu"}
-      aria-expanded={menuOpen}
-      onclick={toggleMenu}
-    >
-      <span class="bar"></span>
-      <span class="bar"></span>
-      <span class="bar"></span>
-    </button>
   </nav>
 {/if}
 
 <!-- Old and new pages overlap in this grid during a transition. -->
-<div class="frame">
+<!-- Swiping only duplicates the nav links, so it needs no keyboard equivalent. -->
+<!-- svelte-ignore a11y_no_static_element_interactions -->
+<div
+  class="frame"
+  ontouchstart={onTouchStart}
+  ontouchend={onTouchEnd}
+  ontouchcancel={() => (touch = null)}
+>
   {#key page.url.pathname}
     <div
       class="page"
@@ -295,78 +345,51 @@
     outline-offset: 3px;
   }
 
-  .menu-toggle {
-    display: none;
-    flex-direction: column;
-    justify-content: center;
-    gap: 5px;
-    width: 32px;
-    height: 32px;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 2px;
-  }
-
-  .menu-toggle:focus-visible {
-    outline: 2px solid color-mix(in srgb, var(--yellow) 60%, transparent);
-    outline-offset: 3px;
-  }
-
-  .bar {
-    display: block;
-    width: 100%;
-    height: 2px;
-    background: var(--txt-2);
-    transition: background-color 140ms ease;
-  }
-
-  .menu-toggle:hover .bar {
-    background: var(--yellow);
-  }
-
-  @media (max-width: 520px) {
+  /* Below this the links no longer fit beside the logo, so they become a
+     sideways-scrolling strip on their own row. */
+  @media (max-width: 800px) {
     .nav {
-      position: relative;
-      justify-content: space-between;
-      padding: 14px 12px;
-      width: min(1100px, calc(100% - 16px));
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 14px 0 0;
+      width: calc(100% - 16px);
     }
 
     .logo {
+      align-self: flex-start;
+      margin-left: 12px;
       font-size: 1.85rem;
     }
 
-    .menu-toggle {
-      display: flex;
-    }
-
     .links {
-      display: none;
-      width: 100%;
-      flex-direction: column;
-      border-top: 1px solid color-mix(in srgb, var(--txt-3) 22%, transparent);
-      margin-top: 10px;
-      padding-top: 6px;
+      flex-wrap: nowrap;
+      margin-top: 4px;
+      padding: 0 12px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      /* Fades the cut-off ends to hint that there is more to scroll to. */
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 12px calc(100% - 12px),
+        transparent
+      );
     }
 
-    .links.open {
-      display: flex;
-    }
-
-    .links a {
-      font-size: 1.3rem;
-      padding: 10px 4px;
-    }
-
-    .sep,
-    .indicator {
+    .links::-webkit-scrollbar {
       display: none;
     }
 
-    .links a ~ a {
-      border-top: 1px solid color-mix(in srgb, var(--txt-3) 14%, transparent);
+    .links a,
+    .sep {
+      flex: none;
+      font-size: 1.2rem;
+      padding-block: 11px;
+    }
+
+    .links a:focus-visible {
+      outline-offset: -3px;
     }
   }
 </style>
