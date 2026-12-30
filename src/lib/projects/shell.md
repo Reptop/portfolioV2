@@ -9,5 +9,17 @@ status: "Finished in 2024"
 cover: "/projects/shell.webp"
 ---
 
-This was my first real exposure to Unix system programming. I built a custom shell from scratch in C with support for piping, redirection, and background processes. The shell is called RKshell and it allows users to execute commands, create pipelines, redirect input and output, and run processes in the background. This project was a great learning experience for me as it required me to understand how the Unix operating system works and how to use system calls to implement the functionality of a shell. I am very happy with how this project turned out and I hope it can be a useful tool for anyone looking to learn more about Unix system programming.
+### The idea
+RKshell was my first real exposure to Unix system programming. I built it from scratch in C.
 
+### What I built
+RKshell runs commands like a regular shell, with support for:
+
+- **Pipelines:** sending the output of one command into another
+- **Redirection:** reading input from files and writing output to them
+- **Background processes:** running a command without blocking the shell
+
+### What I learned
+I had to understand how Unix works under the hood, and how to use system calls to build each of these features.
+
+I'm very happy with how it turned out, and I hope it's useful to anyone looking to learn more about Unix system programming.

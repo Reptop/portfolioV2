@@ -10,6 +10,19 @@ cover: "/projects/camera.webp"
 gallery: ["/projects/camera2.webp", "/projects/camera3.webp"]
 ---
 
-This is a project for a company called OptiTrack, which makes motion capture systems. The project is a quality control application that analyzes images to identify and grade relevant lens features, such as the circularity of markers and specific image characteristics. It also automates the lens focusing process, ensuring optimal performance and accuracy in motion capture setups. The app is built using Qt for the user interface, OpenCV for image processing, C++ for the core logic, and the OptiTrack SDK for integration with their motion capture systems. The goal of this project is to provide a reliable and efficient tool for quality control in motion capture setups. Previously, this process was done manually, which was time-consuming and very vibe based. 
-It was a great experience to work on a project that has a real-world application and can make a significant impact on the efficiency and accuracy of motion capture setups. The project is now finished, and my team handed it off to OptiTrack's engineers.
+### The problem
+OptiTrack makes motion capture systems, and their lenses need to be checked for quality. Previously, this was done manually, which was time-consuming and very vibe based.
 
+### What we built
+My team built a desktop app to make those checks more reliable and efficient:
+
+- **Lens grading:** analyzes images to grade lens features, such as the circularity of markers
+- **Automatic focusing:** focuses the lens without someone doing it by hand
+
+The app is written in C++, with Qt for the interface, OpenCV for image processing, and the OptiTrack SDK to connect with their motion capture systems.
+
+### My part
+I built the Simplified Chinese translation using Qt's translation system, set up so new languages can be added in one place. I also built the general settings tab that ties into it.
+
+### How it turned out
+The project is finished, and my team handed it off to OptiTrack's engineers. It was a great experience to work on something with a real-world application.

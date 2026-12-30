@@ -10,11 +10,13 @@ video: "https://www.youtube.com/watch?v=YqeFmcZqoCc"
 cover: "/projects/fire.webp"
 ---
 
-### Context
-For my computer graphics class focused on shaders, we were tasked with creating a final project that can be anything of our choosing. I am particularly interested in perfecting realism with computer graphics. I love paying attention to small details and optimising whatever I can, so I chose to make a realistic fire shader. 
+### The idea
+The final project for my computer graphics class, which focused on shaders, could be anything we wanted. I'm especially interested in realism, and I love paying attention to small details and optimising whatever I can, so I chose to make a realistic fire shader.
 
-### Result
-The creative process was really fun; I decided to showcase my project by using a Groudon obj model. For those who don't know, Groudon is a legendary ground type Pokemon. Groudon is mainly known for being associated with fire and lava so I decided to cover them with my fire shader.
+### What I built
+The shader uses procedural noise and animation to simulate how fire looks and moves.
 
+To show it off, I used a **Groudon** model. For those who don't know, Groudon is a legendary ground type Pokemon known for being associated with fire and lava, so I decided to cover it with my fire shader.
 
-
+### How it turned out
+The creative process was really fun. You can see the final result in the video.
